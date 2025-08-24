@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PLS‑4 — מחשבון ציוני תקן וציוני גיל</title>
+  <meta name="description" content="אפליקציה לחישוב ציון תקן (SS) וציון תואם גיל במבחן PLS‑4 לפי טבלאות המרה ולטווח גילאים 0:0–6:11." />
+  <link rel="stylesheet" href="assets/style.css" />
+</head>
+<body>
+  <header class="container">
+    <h1>PLS‑4 — מחשבון ציוני תקן וציוני גיל</h1>
+    <p class="subtitle">חישוב לפי טבלאות המרה רשמיות שסופקו על‑ידך. ממוצע = 100, סטיית תקן = 15.</p>
+  </header>
+
+  <main class="container card">
+    <form id="calcForm" novalidate>
+      <div class="grid">
+        <label class="field">
+          <span>בחרי סולם</span>
+          <select id="scale" required>
+            <option value="languageComprehension">הבנת שפה (Language Comprehension)</option>
+            <option value="expressiveCommunication">תקשורת הבעתית (Expressive Communication)</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>גיל הילד</span>
+          <input id="ageInput" type="text" inputmode="numeric" placeholder="לדוגמה: 4:3 או 5.11 או 51 (חודשים)" required />
+          <small class="hint">קלט אפשרי: חודשים בלבד (כמספר), או שנים:חודשים (4:3), או שנים.חודשים (5.11)</small>
+        </label>
+
+        <label class="field">
+          <span>ציון גולמי</span>
+          <input id="rawScore" type="number" min="0" step="1" inputmode="numeric" placeholder="מספר שלם" required />
+        </label>
+      </div>
+
+      <div class="actions">
+        <button type="submit" id="calcBtn" class="primary" disabled>חשב</button>
+        <button type="button" id="clearBtn" class="ghost">נקה</button>
+        <span id="loadState" class="muted">טוען נתונים…</span>
+      </div>
+    </form>
+
+    <section id="results" class="results hidden" aria-live="polite" aria-atomic="true">
+      <h2>תוצאות</h2>
+      <div class="result-grid">
+        <div class="result-box">
+          <div class="result-label">ציון תקן (SS)</div>
+          <div id="ssValue" class="result-value">—</div>
+          <div id="ssBand" class="badge">—</div>
+        </div>
+        <div class="result-box">
+          <div class="result-label">ציון תואם גיל</div>
+          <div id="ageEqValue" class="result-value">—</div>
+          <div class="muted sub">פורמט שנים:חודשים</div>
+        </div>
+      </div>
+
+      <details class="details">
+        <summary>פרטים טכניים</summary>
+        <ul>
+          <li>סולם: <span id="dbgScale">—</span></li>
+          <li>גיל (בחודשים): <span id="dbgAgeMonths">—</span></li>
+          <li>טווח גילאים בטבלת ההמרה: <span id="dbgBracket">—</span></li>
+        </ul>
+        <p class="muted">טווח נורמה ברירת‑מחדל: 85–115 (±1 SD). ניתן לשנות בקוד.</p>
+      </details>
+    </section>
+  </main>
+</body>
+</html>
